@@ -44,8 +44,8 @@ export default function TaoLink() {
     `Kính mời ${l.name} đến dự lễ mừng thọ ${CELEBRATION.toWhom}\n${l.url}`;
 
   return (
-    <main className="lacquer min-h-dvh px-4 py-10">
-      <div className="frame mx-auto max-w-lg px-6 py-10">
+    <main className="min-h-dvh px-4 py-10">
+      <div className="invite-card mx-auto max-w-lg px-7 py-12">
         <p className="text-center text-xs font-semibold tracking-[0.3em] text-caramel uppercase">Dành cho gia đình chủ tiệc</p>
         <h1 className="text-center mt-2 font-display text-3xl font-semibold text-cocoa">Tạo link mời riêng</h1>
         <p className="mt-3 text-center text-sm text-ink/60">

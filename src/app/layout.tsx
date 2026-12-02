@@ -5,7 +5,7 @@ import "./globals.css";
 
 // Phong cách trang trọng: chữ có chân cho tiêu đề, chữ thân rõ ràng dễ đọc. Không dùng chữ viết tay.
 const body = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600"], variable: "--font-body" });
-const serif = Playfair_Display({ subsets: ["latin", "vietnamese"], variable: "--font-serif" });
+const serif = Playfair_Display({ subsets: ["latin", "vietnamese"], style: ["normal", "italic"], variable: "--font-serif" });
 
 const title = CELEBRATION.metaTitle;
 const description = CELEBRATION.metaDescription;
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7a1111",
+  themeColor: "#ece8e1",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -10,9 +10,11 @@ export const HONOREES = [
 ];
 
 export const CELEBRATION = {
-  /** Dòng chữ lớn ở đầu thiệp (in hoa, vàng kim). */
-  kicker: "Lễ mừng thọ",
-  /** Dòng phụ dưới tên hai cụ. */
+  /** Tiêu đề lớn trên tờ thiệp. */
+  kicker: "Lễ Mừng Thọ",
+  /** Câu chúc in nghiêng dưới tiêu đề. */
+  blessing: "Phúc như Đông Hải · Thọ tỷ Nam Sơn",
+  /** Dòng in nghiêng dưới tên hai cụ. */
   tagline: "Mừng thọ 70 tuổi", // TODO: chỉnh lại nếu cần
   /** Cách gọi đối tượng trong ô lời chúc. */
   toWhom: "hai cụ",
@@ -29,8 +31,8 @@ export const PARTY = {
   /** Giờ kết thúc chỉ dùng cho lịch (Google Calendar), không hiện trên thiệp. */
   end: "2026-12-06T18:00",
   /** Ngày âm lịch — để "" nếu không muốn hiện. */
-  lunar: "", // TODO: vd "Nhằm ngày 10 tháng 11 năm Bính Ngọ"
-  venueName: "Tại tư gia",
+  lunar: "Tức ngày 28 tháng 10 âm lịch", // 06/12/2026 = 28/10 năm Bính Ngọ
+  venueName: "Tư gia",
   address: "Số nhà 128A, thôn Yên Nội, xã Nguyệt Đức, tỉnh Phú Thọ",
   /** Gần ngã tư nào — hiện nhỏ dưới địa chỉ (để "" nếu không cần). */
   landmark: "",
@@ -39,11 +41,16 @@ export const PARTY = {
 };
 
 export const INVITE = {
-  title: "Mừng thọ",
-  greeting: "Trân trọng kính mời",
-  message:
-    "Con cháu xin kính mời quý bác, quý cô, quý chú cùng anh chị em đến chung vui lễ mừng thọ hai cụ. Sự hiện diện của mọi người là niềm vui lớn nhất đối với hai cụ và gia đình.", // TODO: chỉnh lời mời theo ý gia đình
-  signature: "Con cháu đồng kính", // TODO
+  greeting: "Gia đình chúng tôi trân trọng kính mời",
+  /** Hiện khi mở link chung (không có tên khách riêng). */
+  defaultGuest: "Quý họ hàng, bà con và bạn bè",
+  occasion: "tới dự bữa cơm thân mật mừng thọ",
+  closing: "Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.",
+  /** Người đứng tên mời (vd "Con trưởng Dương Văn A"). Để "" thì chỉ hiện dòng `signature`. */
+  host: "", // TODO
+  signature: "Con cháu đồng kính",
+  /** Số điện thoại nhận xác nhận tham dự, vd "0912 345 678". Để "" thì nút dẫn tới form xác nhận. */
+  phone: "", // TODO
 };
 
 export type Photo = { src: string; alt: string; w: number; h: number };
@@ -53,11 +60,7 @@ export type Photo = { src: string; alt: string; w: number; h: number };
  * w:h phải khớp với tỉ lệ thật của ảnh. Ảnh preview khi gửi Zalo/Facebook: src/app/opengraph-image.jpg (1200×630).
  */
 
-/** Ảnh ở màn mở đầu (phong bì) và ảnh chính (hero). */
-// TODO: ảnh tạm (cắt từ ảnh cả nhà) — thay bằng ảnh riêng của hai cụ khi có
-export const INTRO_PHOTO: Photo = { src: "/images/cu-intro.jpg", alt: "Hai cụ cùng con cháu", w: 800, h: 644 };
-export const HERO_PHOTO: Photo = { src: "/images/cu-hero.jpg", alt: "Hai cụ cùng con cháu", w: 1067, h: 1423 };
-
+// TODO: ảnh tạm — thêm ảnh riêng của hai cụ khi có
 /** Album — thứ tự hiển thị. Để [] thì ẩn mục album. Ví dụ: { src: "/images/anh-01.jpg", alt: "Hai cụ bên nhau", w: 1600, h: 1067 } */
 export const PHOTOS: Photo[] = [
   { src: "/images/anh-01.jpg", alt: "Hai cụ cùng đại gia đình", w: 1567, h: 1045 },

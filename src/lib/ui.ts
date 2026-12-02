@@ -1,9 +1,9 @@
-/** Kiểu nút dùng chung trên tờ thiệp giấy ngà. */
+/** Kiểu nút dùng chung (bo tròn hai đầu như mẫu thiệp in). */
 
-/** Nút chính: nền đỏ, chữ ngà, viền vàng kim. */
+/** Nút chính: nền đỏ, chữ ngà. */
 export const BTN_PRIMARY =
-  "btn inline-flex items-center justify-center gap-2 rounded-sm border border-caramel bg-cocoa px-6 py-3 font-semibold tracking-wide text-paper disabled:opacity-50";
+  "btn inline-flex items-center justify-center gap-2 rounded-full bg-cocoa px-5 py-2.5 text-sm font-semibold text-paper shadow-sm disabled:opacity-50";
 
 /** Nút phụ: viền đỏ, chữ đỏ; rê chuột thì phủ đỏ. */
 export const BTN_SECONDARY =
-  "btn inline-flex items-center justify-center gap-2 rounded-sm border border-cocoa/50 px-6 py-3 font-semibold tracking-wide text-cocoa hover:bg-cocoa hover:text-paper";
+  "btn inline-flex items-center justify-center gap-2 rounded-full border border-cocoa/60 bg-paper px-5 py-2.5 text-sm font-semibold text-cocoa hover:bg-cocoa hover:text-paper";

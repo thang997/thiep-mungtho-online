@@ -76,7 +76,7 @@ export default function Share() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-crimson-deep/85 p-6"
           onClick={() => setShowQr(false)}
         >
-          <div className="frame w-full max-w-xs px-6 py-8 text-center" onClick={(e) => e.stopPropagation()}>
+          <div className="invite-card w-full max-w-xs px-6 py-9 text-center" onClick={(e) => e.stopPropagation()}>
             <p className="text-xs font-semibold tracking-[0.3em] text-caramel uppercase">Quét để mở thiệp</p>
             <p className="mt-2 font-display text-xl font-semibold text-cocoa">{CELEBRATION.shareTitle}</p>
             <div className="mx-auto mt-4 aspect-square w-full max-w-60 overflow-hidden border border-caramel/40 bg-paper">
