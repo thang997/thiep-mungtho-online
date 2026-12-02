@@ -1,4 +1,4 @@
-import { BABY, PARTY } from "./content";
+import { CELEBRATION, PARTY } from "./content";
 
 /** Tách "YYYY-MM-DDTHH:mm" (giờ Việt Nam) thành các phần — không phụ thuộc múi giờ máy người xem. */
 function parts(s: string) {
@@ -48,11 +48,11 @@ export function calendarUrl() {
   };
   const q = new URLSearchParams({
     action: "TEMPLATE",
-    text: `Tiệc sinh nhật bé ${BABY.nickname}`,
+    text: CELEBRATION.shareTitle,
     dates: `${fmt(PARTY.start)}/${fmt(PARTY.end)}`,
     ctz: "Asia/Ho_Chi_Minh",
     location: `${PARTY.venueName}, ${PARTY.address}`,
-    details: `Mời bạn đến chung vui ngày bé ${BABY.nickname} tròn 1 tuổi!`,
+    details: CELEBRATION.metaDescription,
   });
   return `https://calendar.google.com/calendar/render?${q}`;
 }

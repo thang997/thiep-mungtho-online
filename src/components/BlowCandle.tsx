@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { BABY } from "@/lib/content";
+import { CELEBRATION } from "@/lib/content";
 import Confetti from "./Confetti";
 import { useBlowDetector } from "@/lib/useBlowDetector";
 
@@ -39,7 +39,7 @@ export default function BlowCandle() {
 
       {lit ? (
         <>
-          <p className="mt-2 text-sm text-ink/60">Chạm vào bánh để thổi nến cùng bé {BABY.nickname} 🕯️</p>
+          <p className="mt-2 text-sm text-ink/60">Chạm vào bánh để thắp nến mừng thọ {CELEBRATION.toWhom} 🕯️</p>
           <button
             type="button"
             onClick={() => setMic((m) => !m)}
@@ -53,8 +53,8 @@ export default function BlowCandle() {
         </>
       ) : (
         <>
-          <p className="mt-2 font-display text-2xl font-bold text-cocoa">🎉 Bé {BABY.nickname} tròn 1 tuổi rồi!</p>
-          <p className="mt-1 text-sm text-ink/60">Cảm ơn bạn đã thổi nến cùng bé 💛</p>
+          <p className="mt-2 font-display text-2xl font-bold text-cocoa">🎉 Chúc hai cụ sống lâu trăm tuổi!</p>
+          <p className="mt-1 text-sm text-ink/60">Cảm ơn bạn đã cùng hai cụ thắp nến 💛</p>
           <button type="button" onClick={() => setLit(true)} className="mt-3 text-sm text-ink/50 underline">
             Thắp lại nến
           </button>

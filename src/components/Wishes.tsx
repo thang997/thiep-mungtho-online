@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useGuestName } from "@/lib/guest";
-import { BABY } from "@/lib/content";
+import { CELEBRATION } from "@/lib/content";
 import { LIMITS, sendWish } from "@/lib/guestbook";
 import { addWish } from "@/lib/useWishes";
 
@@ -53,7 +53,7 @@ export default function Wishes() {
         <div className="relative">
           <textarea
             className="field min-h-28 resize-none pb-6"
-            placeholder={`Gửi lời chúc đến bé ${BABY.nickname}...`}
+            placeholder={`Gửi lời chúc đến ${CELEBRATION.toWhom}...`}
             value={message}
             maxLength={LIMITS.message}
             onChange={(e) => setMessage(e.target.value)}

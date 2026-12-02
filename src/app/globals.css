@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
-/* Bảng màu lấy theo bộ ảnh studio: kem — be — nâu caramel — xám xanh (mũ của bé) */
+/* Bảng màu mừng thọ: kem — vàng kim (caramel) — đỏ gụ (cocoa), hợp không khí lễ mừng thọ.
+   Đổi giá trị ở đây để đổi tông màu cả thiệp. */
 :root {
-  --cream: #f6efe6;
-  --paper: #fffaf3;
-  --sand: #e8d9c4;
-  --caramel: #b98a5e;
-  --cocoa: #6b4f3a;
-  --ink: #3d2f25;
-  --mist: #9fadba;
+  --cream: #faf1e4;
+  --paper: #fffaf2;
+  --sand: #ecdcc0;
+  --caramel: #9c6f1f;
+  --cocoa: #8a2c22;
+  --ink: #3b2a22;
+  --mist: #c9a99a;
 }
 
 @theme inline {
@@ -63,7 +64,7 @@ button:disabled {
 @media (hover: hover) {
   .btn:hover:not(:disabled) {
     transform: translateY(-2px);
-    filter: brightness(1.08) drop-shadow(0 8px 12px rgb(107 79 58 / 0.3));
+    filter: brightness(1.08) drop-shadow(0 8px 12px rgb(138 44 34 / 0.3));
   }
 }
 
@@ -88,7 +89,7 @@ button:disabled {
   box-shadow:
     0 0 0 6px var(--paper),
     0 0 0 7.5px color-mix(in oklab, var(--caramel) 25%, transparent),
-    0 30px 60px -30px rgb(107 79 58 / 0.35);
+    0 30px 60px -30px rgb(138 44 34 / 0.35);
 }
 
 /* Viền trong mảnh, cách mép một khoảng — tạo cảm giác thiệp in */
@@ -174,7 +175,7 @@ button:disabled {
 
 .env-back {
   background: #d9c3a5;
-  box-shadow: 0 24px 50px -18px rgb(107 79 58 / 0.45);
+  box-shadow: 0 24px 50px -18px rgb(138 44 34 / 0.45);
 }
 
 .env-card {

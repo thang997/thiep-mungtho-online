@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { BABY, INTRO_PHOTO } from "@/lib/content";
+import { CELEBRATION, HONOREES, INTRO_PHOTO } from "@/lib/content";
 import { useGuestName } from "@/lib/guest";
 
 type Props = {
@@ -33,9 +33,13 @@ export default function Intro({ onTap, onDone }: Props) {
       className={`paper-dots fixed inset-0 flex flex-col items-center justify-center gap-10 px-6 ${exiting ? "screen-exit" : ""}`}
     >
       <header className="text-center">
-        <p className="font-script text-4xl text-caramel">Thiệp mời sinh nhật</p>
-        <h1 className="font-display text-6xl font-bold leading-tight text-cocoa">bé {BABY.nickname}</h1>
-        <p className="mt-1 text-sm uppercase tracking-[0.3em] text-ink/60">tròn 1 tuổi</p>
+        <p className="font-script text-4xl text-caramel">Thiệp mừng thọ</p>
+        {HONOREES.map((h) => (
+          <h1 key={h.name} className="font-display text-4xl leading-tight font-bold text-cocoa">
+            {h.name}
+          </h1>
+        ))}
+        <p className="mt-2 text-sm uppercase tracking-[0.3em] text-ink/60">{CELEBRATION.tagline}</p>
         {guest && (
           <p className="mt-5 text-ink/70">
             Kính gửi <span className="font-display text-xl font-bold text-cocoa">{guest}</span>
@@ -64,7 +68,7 @@ export default function Intro({ onTap, onDone }: Props) {
         <span className="env-front" />
         <span className="env-flap" />
         <span className="env-seal grid size-16 place-items-center rounded-full bg-cocoa font-display text-3xl font-bold text-paper shadow-lg ring-4 ring-cocoa/25">
-          1
+          ✿
         </span>
       </button>
 

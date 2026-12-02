@@ -2,7 +2,7 @@
 
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
-import { BABY } from "@/lib/content";
+import { CELEBRATION } from "@/lib/content";
 
 /** Link chung của thiệp (bỏ ?k= tên khách) — để khách chia sẻ tiếp không mang tên mình theo. */
 function publicUrl() {
@@ -20,7 +20,7 @@ export default function Share() {
     QRCode.toDataURL(publicUrl(), {
       width: 720,
       margin: 2,
-      color: { dark: "#6b4f3a", light: "#fffaf3" },
+      color: { dark: "#8a2c22", light: "#fffaf2" },
     }).then(setQr);
   }, [showQr, qr]);
 
@@ -33,7 +33,7 @@ export default function Share() {
 
   const share = async () => {
     const url = publicUrl();
-    const data = { title: `Sinh nhật bé ${BABY.nickname}`, text: `Mời bạn dự tiệc sinh nhật bé ${BABY.nickname} 🎂`, url };
+    const data = { title: CELEBRATION.shareTitle, text: CELEBRATION.metaTitle, url };
     if (navigator.share) {
       try {
         await navigator.share(data);
@@ -77,7 +77,7 @@ export default function Share() {
         >
           <div className="frame w-full max-w-xs p-6 text-center" onClick={(e) => e.stopPropagation()}>
             <p className="font-script text-2xl text-caramel">Quét để mở thiệp</p>
-            <p className="font-display text-xl font-bold text-cocoa">Sinh nhật bé {BABY.nickname}</p>
+            <p className="font-display text-xl font-bold text-cocoa">{CELEBRATION.shareTitle}</p>
             <div className="mx-auto mt-4 aspect-square w-full max-w-60 overflow-hidden rounded-2xl bg-paper">
               {qr ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -89,7 +89,7 @@ export default function Share() {
             <div className="relative mt-5 flex justify-center gap-2">
               <a
                 href={qr || undefined}
-                download={`thiep-thoi-noi-be-${BABY.nickname.toLowerCase()}-qr.png`}
+                download="thiep-mung-tho-qr.png"
                 className="btn rounded-full bg-cocoa px-5 py-2.5 text-sm font-semibold text-paper"
               >
                 Tải ảnh QR

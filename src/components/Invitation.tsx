@@ -1,8 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import { BABY, HERO_PHOTO, INVITE, PARTY, PHOTOS } from "@/lib/content";
+import { CELEBRATION, HERO_PHOTO, HONOREES, INVITE, PARTY, PHOTOS } from "@/lib/content";
 import { guestLines, plainName, useGuestRaw } from "@/lib/guest";
 import { calendarUrl, formatParty, mapEmbedUrl, mapsUrl } from "@/lib/party";
 import Album from "./Album";
@@ -15,9 +14,6 @@ import Reveal from "./Reveal";
 import Rsvp from "./Rsvp";
 import Share from "./Share";
 import Wishes from "./Wishes";
-
-// Three.js chỉ chạy phía client — tải sau để màn nội dung hiện ngay.
-const Balloons = dynamic(() => import("./three/Balloons"), { ssr: false });
 
 function SectionTitle({ kicker, title }: { kicker: string; title: React.ReactNode }) {
   return (
@@ -50,14 +46,13 @@ export default function Invitation() {
       <FloatingWishes />
       {/* ---------- Hero ---------- */}
       <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 pt-10 pb-16 text-center">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <Balloons />
-        </div>
-
         <div className="relative">
-          <p className="font-script text-4xl text-caramel">{INVITE.title}</p>
-          <h1 className="font-display text-6xl leading-tight font-bold text-cocoa">bé {BABY.nickname}</h1>
-          {BABY.fullName && <p className="mt-1 text-base text-ink/70">{BABY.fullName}</p>}
+          <p className="font-script text-4xl text-caramel">{CELEBRATION.kicker}</p>
+          {HONOREES.map((h) => (
+            <h1 key={h.name} className="font-display text-4xl leading-tight font-bold text-cocoa">
+              {h.name}
+            </h1>
+          ))}
         </div>
 
         <div className="relative mt-6 w-[min(72vw,300px)] overflow-hidden rounded-t-full border-[6px] border-paper bg-sand shadow-xl">
@@ -72,9 +67,7 @@ export default function Invitation() {
           />
         </div>
 
-        <p className="relative mt-6 font-display text-2xl font-semibold text-cocoa">
-          tròn <span className="text-4xl text-caramel">1</span> tuổi
-        </p>
+        <p className="relative mt-6 font-display text-2xl font-semibold text-cocoa">{CELEBRATION.tagline}</p>
 
         <div className="scroll-hint absolute bottom-5 text-sm text-ink/50" aria-hidden>
           ⌄ Cuộn xuống
@@ -155,19 +148,23 @@ export default function Invitation() {
 
         <Divider />
 
-        {/* ---------- Album ---------- */}
-        <section>
-          <Reveal>
-            <SectionTitle kicker="Khoảnh khắc" title={`Bé ${BABY.nickname} 1 tuổi`} />
-          </Reveal>
-          <Album photos={PHOTOS} />
-        </section>
+        {/* ---------- Album (ẩn nếu chưa có ảnh trong content.ts) ---------- */}
+        {PHOTOS.length > 0 && (
+          <>
+            <section>
+              <Reveal>
+                <SectionTitle kicker="Khoảnh khắc" title="Những tấm ảnh" />
+              </Reveal>
+              <Album photos={PHOTOS} />
+            </section>
 
-        <Divider />
+            <Divider />
+          </>
+        )}
 
         {/* ---------- Lời chúc ---------- */}
         <Reveal as="section">
-          <SectionTitle kicker="Gửi yêu thương" title={`Lời chúc đến bé ${BABY.nickname}`} />
+          <SectionTitle kicker="Gửi yêu thương" title={`Lời chúc đến ${CELEBRATION.toWhom}`} />
           <Wishes />
         </Reveal>
 
@@ -181,9 +178,9 @@ export default function Invitation() {
 
         <Divider />
 
-        {/* ---------- Thổi nến ---------- */}
+        {/* ---------- Thắp nến ---------- */}
         <Reveal as="section">
-          <SectionTitle kicker="Ước một điều ước" title="Thổi nến cùng bé" />
+          <SectionTitle kicker="Chúc thọ" title="Thắp nến mừng thọ" />
           <BlowCandle />
         </Reveal>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BABY } from "@/lib/content";
+import { CELEBRATION } from "@/lib/content";
 import { guestLink } from "@/lib/guest";
 
 const STORAGE_KEY = "guest-names";
@@ -41,12 +41,12 @@ export default function TaoLink() {
   };
 
   const message = (l: { name: string; url: string }) =>
-    `Kính mời ${l.name} đến dự tiệc sinh nhật bé ${BABY.nickname} 🎂\n${l.url}`;
+    `Kính mời ${l.name} đến dự tiệc mừng sinh nhật ${CELEBRATION.toWhom} 🎂\n${l.url}`;
 
   return (
     <main className="paper-dots min-h-dvh px-4 py-10">
       <div className="frame mx-auto max-w-lg px-6 py-10">
-        <p className="text-center font-script text-2xl text-caramel">Dành cho bố mẹ bé {BABY.nickname}</p>
+        <p className="text-center font-script text-2xl text-caramel">Dành cho gia đình chủ tiệc</p>
         <h1 className="text-center font-display text-3xl font-bold text-cocoa">Tạo link mời riêng</h1>
         <p className="mt-3 text-center text-sm text-ink/60">
           Mỗi dòng một khách. Mỗi người nhận một link riêng, mở ra thiệp ghi “Trân trọng kính mời …” kèm tên họ. Muốn tên xuống dòng ở đâu thì gõ dấu “/” ở đó, vd “Đại Gia đình yêu dấu/của con”.

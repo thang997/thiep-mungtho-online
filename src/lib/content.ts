@@ -3,77 +3,71 @@
  * Các chỗ có "TODO" là thông tin tạm, cần điền thông tin thật.
  */
 
-export const BABY = {
-  /** Tên ở nhà — hiện to ở tiêu đề. */
-  nickname: "Tôm",
-  /** Tên thật — hiện nhỏ bên dưới (để "" nếu không muốn hiện). */
-  fullName: "Đăng Dương",
+/** Hai cụ được mừng thọ. `age` để "" nếu không muốn hiện tuổi. */
+export const HONOREES = [
+  { name: "Cụ Dương Văn Tư", age: "" }, // TODO: thêm tuổi nếu muốn hiện
+  { name: "Cụ Ngô Thị Tình", age: "70" },
+];
+
+export const CELEBRATION = {
+  /** Dòng chữ viết tay ở đầu thiệp. */
+  kicker: "Chúc mừng sinh nhật",
+  /** Dòng phụ dưới tên hai cụ. */
+  tagline: "Mừng thọ 70 tuổi", // TODO: chỉnh lại nếu cần
+  /** Cách gọi đối tượng trong ô lời chúc / nến. */
+  toWhom: "hai cụ",
+  /** Tiêu đề khi chia sẻ link (Zalo/Messenger). */
+  shareTitle: "Chúc mừng sinh nhật hai cụ",
+  /** Tiêu đề tab trình duyệt và link preview. */
+  metaTitle: "Mời dự tiệc mừng thọ hai cụ 🎂",
+  metaDescription: "Gia đình trân trọng kính mời bạn đến chung vui buổi tiệc mừng sinh nhật hai cụ.",
 };
 
 export const PARTY = {
   /** Giờ bắt đầu / kết thúc theo giờ Việt Nam, định dạng YYYY-MM-DDTHH:mm. */
-  start: "2026-11-22T11:00",
+  start: "2026-12-20T11:00", // TODO: ngày giờ thật
   /** Giờ kết thúc chỉ dùng cho lịch (Google Calendar), không hiện trên thiệp. */
-  end: "2026-11-22T13:30",
+  end: "2026-12-20T13:30", // TODO
   /** Ngày âm lịch — để "" nếu không muốn hiện. */
-  lunar: "Nhằm ngày 14 tháng 10 năm Bính Ngọ",
-  venueName: "Nhà hàng Phú Cường",
-  address: "340 Bà Triệu, Hai Bà Trưng, Hà Nội",
-  /** Gần ngã tư Bà Triệu — Đại Cồ Việt. Hiện nhỏ dưới địa chỉ (để "" nếu không cần). */
+  lunar: "", // TODO: vd "Nhằm ngày 10 tháng 11 năm Bính Ngọ"
+  venueName: "Tên nhà hàng / địa điểm", // TODO
+  address: "Địa chỉ tổ chức tiệc", // TODO
+  /** Gần ngã tư nào — hiện nhỏ dưới địa chỉ (để "" nếu không cần). */
   landmark: "",
   /** Link Google Maps chính xác (nếu có). Để "" thì tự tìm theo địa chỉ. */
   mapsUrl: "",
 };
 
 export const INVITE = {
-  title: "Sinh nhật",
+  title: "Mừng thọ",
   greeting: "Trân trọng kính mời",
   message:
-    "Một năm trôi qua thật nhanh, con đã lớn lên trong tình yêu thương của cả gia đình. Bố mẹ con rất mong được đón tiếp mọi người đến chung vui ngày con tròn 1 tuổi.",
-  signature: "Bố mẹ bé Tôm", // TODO
+    "Con cháu xin kính mời quý bác, quý cô, quý chú cùng anh chị em đến chung vui buổi tiệc mừng sinh nhật hai cụ. Sự hiện diện của mọi người là niềm vui lớn nhất đối với hai cụ và gia đình.", // TODO: chỉnh lời mời theo ý gia đình
+  signature: "Con cháu đồng kính", // TODO
 };
 
 export type Photo = { src: string; alt: string; w: number; h: number };
 
-const P = 1067; // cạnh ngắn
-const L = 1600; // cạnh dài
-const portrait = (n: string, alt: string): Photo => ({ src: `/images/be-${n}.jpg`, alt, w: P, h: L });
-const photo = (n: string, alt: string, w: number, h: number): Photo => ({ src: `/images/be-${n}.jpg`, alt, w, h });
-const landscape = (n: string, alt: string): Photo => ({ src: `/images/be-${n}.jpg`, alt, w: L, h: P });
+/*
+ * Ảnh: đặt file vào public/images/ đúng tên dưới đây (nên nén ~1600px cạnh dài).
+ * w:h phải khớp với tỉ lệ thật của ảnh. Ảnh preview khi gửi Zalo/Facebook: src/app/opengraph-image.jpg (1200×630).
+ */
 
-/** Ảnh ở màn mở đầu và ảnh chính (hero). */
-export const INTRO_PHOTO = portrait("03", "Bé ngồi bên bóng bay");
-export const HERO_PHOTO = portrait("07", "Bé cười ôm gấu bông");
+/** Ảnh ở màn mở đầu (phong bì) và ảnh chính (hero). */
+export const INTRO_PHOTO: Photo = { src: "/images/cu-intro.jpg", alt: "Hai cụ", w: 1067, h: 1600 };
+export const HERO_PHOTO: Photo = { src: "/images/cu-hero.jpg", alt: "Hai cụ", w: 1067, h: 1600 };
 
-/** Album — thứ tự hiển thị. */
-export const PHOTOS: Photo[] = [
-  portrait("01", "Bé bên bóng bay"),
-  landscape("04", "Bé ngồi giơ tay"),
-  portrait("02", "Bé và gấu bông"),
-  landscape("12", "Bé cười trên sofa"),
-  portrait("05", "Bé chỉ tay"),
-  portrait("08", "Bé ngồi ghế gỗ"),
-  landscape("11", "Bé chơi với thú bông"),
-  photo("18", "Bé ngồi sofa giữa đàn gấu bông", 1066, 1600),
-  portrait("03", "Bé ngồi bên bóng bay"),
-  portrait("07", "Bé ôm gấu"),
-  landscape("13", "Bé đọc sách trên sofa"),
-  photo("16", "Bé ngồi ghế gỗ cao", 949, 1600),
-  photo("17", "Bé ngồi ghế gỗ cao mỉm cười", 1001, 1600),
-  landscape("15", "Bé bò trên sàn"),
-  portrait("06", "Bé vẫy tay chào"),
-  portrait("14", "Bé đọc sách"),
-];
+/** Album — thứ tự hiển thị. Để [] thì ẩn mục album. Ví dụ: { src: "/images/anh-01.jpg", alt: "Hai cụ bên nhau", w: 1600, h: 1067 } */
+export const PHOTOS: Photo[] = [];
 
 /**
  * Link Web App của Google Apps Script (dạng https://script.google.com/macros/s/.../exec).
  * Cách tạo: xem README → "Lời chúc & xác nhận tham dự". Để "" thì form vẫn hiện nhưng báo chưa kết nối.
  */
-export const GUESTBOOK_API =
-  "https://script.google.com/macros/s/AKfycbwso56yeV0MGzwnTtgmvrlqjIIrNDwNPN9bU0uMzp6hqWM7NsRM3rbjI_VfZXYH20el/exec";
+export const GUESTBOOK_API = "";
 
 export const MUSIC = {
   /** Đặt file mp3 vào public/music/ với đúng tên này. Thiếu file thì thiệp vẫn chạy, chỉ không có nhạc. */
-  src: "/music/nang-ngoai-san.mp3",
-  title: "Nắng Ngoài Sân",
+  src: "/music/nhac-nen.mp3",
+  title: "Nhạc nền",
 };
