@@ -20,7 +20,7 @@ export default function Countdown() {
 
   const left = target - now;
   if (left <= 0) {
-    return <p className="font-script text-2xl text-caramel">Cảm ơn mọi người đã đến chung vui! 💛</p>;
+    return <p className="font-display text-xl font-medium text-cocoa">Xin cảm ơn quý khách đã đến chung vui</p>;
   }
 
   const units = [
@@ -33,9 +33,9 @@ export default function Countdown() {
   return (
     <div className="flex justify-center gap-2.5">
       {units.map((u) => (
-        <div key={u.label} className="w-16 rounded-2xl bg-paper py-2.5 text-center shadow-sm ring-1 ring-sand">
-          <div className="font-display text-2xl font-bold tabular-nums text-cocoa">{String(u.v).padStart(2, "0")}</div>
-          <div className="text-[11px] uppercase tracking-wider text-ink/50">{u.label}</div>
+        <div key={u.label} className="w-16 border border-caramel/50 bg-[#fffdf7] py-2.5 text-center">
+          <div className="font-display text-2xl font-semibold tabular-nums text-cocoa">{String(u.v).padStart(2, "0")}</div>
+          <div className="text-xs uppercase tracking-wider text-ink/65">{u.label}</div>
         </div>
       ))}
     </div>

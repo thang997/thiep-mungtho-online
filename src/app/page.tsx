@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Confetti from "@/components/Confetti";
 import Intro from "@/components/Intro";
 import Invitation from "@/components/Invitation";
 import MusicToggle from "@/components/MusicToggle";
@@ -13,7 +12,6 @@ import { MUSIC } from "@/lib/content";
  */
 export default function Page() {
   const [screen, setScreen] = useState<"intro" | "content">("intro");
-  const [burst, setBurst] = useState(false);
   const [hasMusic, setHasMusic] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -41,10 +39,7 @@ export default function Page() {
     <>
       {screen === "intro" ? (
         <Intro
-          onTap={() => {
-            startMusic();
-            setBurst(true);
-          }}
+          onTap={startMusic}
           onDone={() => {
             window.scrollTo(0, 0);
             setScreen("content");
@@ -53,7 +48,6 @@ export default function Page() {
       ) : (
         <Invitation />
       )}
-      {burst && <Confetti />}
       {hasMusic && <MusicToggle playing={playing} onToggle={toggleMusic} title={MUSIC.title} />}
     </>
   );

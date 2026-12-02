@@ -5,6 +5,7 @@ import { useGuestName } from "@/lib/guest";
 import { CELEBRATION } from "@/lib/content";
 import { LIMITS, sendWish } from "@/lib/guestbook";
 import { addWish } from "@/lib/useWishes";
+import { BTN_PRIMARY } from "@/lib/ui";
 
 /** Form gửi lời chúc. Lời chúc hiển thị dạng bong bóng bay (FloatingWishes); gửi xong bay ra ngay. */
 export default function Wishes() {
@@ -59,7 +60,7 @@ export default function Wishes() {
             onChange={(e) => setMessage(e.target.value)}
             required
           />
-          <span className="absolute right-3 bottom-2.5 text-xs text-ink/40">
+          <span className="absolute right-3 bottom-2.5 text-xs text-ink/50">
             {message.length}/{LIMITS.message}
           </span>
         </div>
@@ -76,11 +77,11 @@ export default function Wishes() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn rounded-full bg-cocoa py-3 font-semibold text-paper shadow-md transition-opacity disabled:opacity-60"
+          className={`${BTN_PRIMARY} w-full`}
         >
-          {status === "sending" ? "Đang gửi..." : "Gửi lời chúc 💌"}
+          {status === "sending" ? "Đang gửi..." : "Gửi lời chúc"}
         </button>
-        {status === "done" && <p className="text-center text-sm text-cocoa">Cảm ơn lời chúc của bạn! 💛</p>}
+        {status === "done" && <p className="text-center text-sm text-cocoa">Xin chân thành cảm ơn lời chúc của quý khách.</p>}
         {status === "error" && <p className="text-center text-sm text-red-700">{error}</p>}
       </form>
     </div>

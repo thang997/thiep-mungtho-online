@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Dancing_Script, Nunito } from "next/font/google";
+import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
 import { CELEBRATION } from "@/lib/content";
 import "./globals.css";
 
-const nunito = Nunito({ subsets: ["latin", "vietnamese"], variable: "--font-nunito" });
-const baloo = Baloo_2({ subsets: ["latin", "vietnamese"], variable: "--font-baloo" });
-const dancing = Dancing_Script({ subsets: ["latin", "vietnamese"], variable: "--font-dancing" });
+// Phong cách trang trọng: chữ có chân cho tiêu đề, chữ thân rõ ràng dễ đọc. Không dùng chữ viết tay.
+const body = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600"], variable: "--font-body" });
+const serif = Playfair_Display({ subsets: ["latin", "vietnamese"], variable: "--font-serif" });
 
 const title = CELEBRATION.metaTitle;
 const description = CELEBRATION.metaDescription;
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7eee0",
+  themeColor: "#7a1111",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className={`${nunito.variable} ${baloo.variable} ${dancing.variable}`}>
+    <html lang="vi" className={`${body.variable} ${serif.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

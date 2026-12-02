@@ -31,13 +31,13 @@ export function formatParty() {
 export function mapsUrl() {
   return (
     PARTY.mapsUrl ||
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${PARTY.venueName}, ${PARTY.address}`)}`
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PARTY.address)}`
   );
 }
 
 /** Bản đồ nhúng (iframe) — dạng output=embed không cần API key. */
 export function mapEmbedUrl() {
-  return `https://maps.google.com/maps?q=${encodeURIComponent(`${PARTY.venueName}, ${PARTY.address}`)}&z=16&output=embed`;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(PARTY.address)}&z=16&output=embed`;
 }
 
 /** Link "Thêm vào Google Calendar" — giờ địa phương kèm ctz nên đúng với mọi máy. */
@@ -51,7 +51,7 @@ export function calendarUrl() {
     text: CELEBRATION.shareTitle,
     dates: `${fmt(PARTY.start)}/${fmt(PARTY.end)}`,
     ctz: "Asia/Ho_Chi_Minh",
-    location: `${PARTY.venueName}, ${PARTY.address}`,
+    location: PARTY.address,
     details: CELEBRATION.metaDescription,
   });
   return `https://calendar.google.com/calendar/render?${q}`;

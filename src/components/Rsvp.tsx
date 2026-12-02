@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useGuestName } from "@/lib/guest";
 import { LIMITS, sendRsvp } from "@/lib/guestbook";
+import { BTN_PRIMARY } from "@/lib/ui";
 
 /** Form xác nhận tham dự. Kết quả chỉ lưu vào Google Sheet của chủ tiệc, không hiện công khai. */
 export default function Rsvp() {
@@ -35,12 +36,11 @@ export default function Rsvp() {
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl bg-cream px-5 py-6 text-center ring-1 ring-sand">
-        <p className="text-3xl">{attending ? "🎉" : "💛"}</p>
-        <p className="mt-2 font-semibold text-cocoa">
-          {attending ? `Cảm ơn ${name.trim()}! Hẹn gặp bạn tại tiệc nhé.` : `Cảm ơn ${name.trim()} đã báo, hẹn gặp bạn dịp khác nhé!`}
+      <div className="border border-caramel/50 bg-cream px-5 py-7 text-center">
+        <p className="font-display text-lg font-medium text-cocoa">
+          {attending ? `Cảm ơn ${name.trim()}! Gia đình rất mong được đón tiếp.` : `Cảm ơn ${name.trim()} đã hồi âm, xin hẹn gặp lại dịp khác.`}
         </p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-3 text-sm text-ink/50 underline">
+        <button type="button" onClick={() => setStatus("idle")} className="mt-3 text-sm text-ink/60 underline">
           Gửi lại
         </button>
       </div>
@@ -52,8 +52,8 @@ export default function Rsvp() {
       type="button"
       onClick={() => setAttending(value)}
       aria-pressed={attending === value}
-      className={`btn rounded-2xl px-3 py-3 text-sm font-semibold ring-1 transition-colors ${
-        attending === value ? "bg-cocoa text-paper ring-cocoa" : "bg-cream text-cocoa ring-sand hover:ring-caramel"
+      className={`btn rounded-sm border px-3 py-3 text-sm font-semibold ${
+        attending === value ? "border-caramel bg-cocoa text-paper" : "border-sand bg-[#fffdf7] text-cocoa hover:border-caramel"
       }`}
     >
       {label}
@@ -71,27 +71,27 @@ export default function Rsvp() {
         required
       />
       <div className="grid grid-cols-2 gap-2">
-        {choice(true, "Tôi sẽ tham dự 🥳")}
+        {choice(true, "Tôi sẽ tham dự")}
         {choice(false, "Rất tiếc, tôi không đến được")}
       </div>
       {attending && (
-        <label className="flex items-center justify-between gap-3 rounded-2xl bg-cream px-4 py-2.5 ring-1 ring-sand">
-          <span className="text-sm text-ink/70">Số người đi cùng (cả bạn)</span>
+        <label className="flex items-center justify-between gap-3 rounded-sm border border-sand bg-[#fffdf7] px-4 py-2.5">
+          <span className="text-sm text-ink/80">Số người đi cùng (cả bạn)</span>
           <span className="flex items-center gap-2">
             <button
               type="button"
               aria-label="Bớt"
               onClick={() => setGuests((g) => Math.max(1, g - 1))}
-              className="btn size-8 rounded-full bg-paper text-lg text-cocoa ring-1 ring-sand"
+              className="btn size-9 rounded-sm border border-caramel/50 bg-paper text-lg text-cocoa"
             >
               −
             </button>
-            <span className="w-6 text-center font-display text-xl font-bold text-cocoa tabular-nums">{guests}</span>
+            <span className="w-6 text-center font-display text-xl font-semibold text-cocoa tabular-nums">{guests}</span>
             <button
               type="button"
               aria-label="Thêm"
               onClick={() => setGuests((g) => Math.min(LIMITS.guests, g + 1))}
-              className="btn size-8 rounded-full bg-paper text-lg text-cocoa ring-1 ring-sand"
+              className="btn size-9 rounded-sm border border-caramel/50 bg-paper text-lg text-cocoa"
             >
               +
             </button>
@@ -117,7 +117,7 @@ export default function Rsvp() {
       <button
         type="submit"
         disabled={status === "sending" || attending === null}
-        className="btn rounded-full bg-cocoa py-3 font-semibold text-paper shadow-md transition-opacity disabled:opacity-50"
+        className={`${BTN_PRIMARY} w-full`}
       >
         {status === "sending" ? "Đang gửi..." : "Gửi xác nhận"}
       </button>

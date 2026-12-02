@@ -3,6 +3,7 @@
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { CELEBRATION } from "@/lib/content";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 
 /** Link chung của thiệp (bỏ ?k= tên khách) — để khách chia sẻ tiếp không mang tên mình theo. */
 function publicUrl() {
@@ -20,7 +21,7 @@ export default function Share() {
     QRCode.toDataURL(publicUrl(), {
       width: 720,
       margin: 2,
-      color: { dark: "#8a2c22", light: "#fffaf2" },
+      color: { dark: "#8a1515", light: "#fbf4e4" },
     }).then(setQr);
   }, [showQr, qr]);
 
@@ -54,16 +55,16 @@ export default function Share() {
         <button
           type="button"
           onClick={share}
-          className="btn inline-flex items-center gap-2 rounded-full bg-cocoa px-5 py-2.5 text-sm font-semibold text-paper shadow-md"
+          className={`${BTN_PRIMARY} text-sm`}
         >
-          {copied ? "✓ Đã chép link" : "🔗 Chia sẻ thiệp"}
+          {copied ? "Đã chép đường link" : "Chia sẻ thiệp"}
         </button>
         <button
           type="button"
           onClick={() => setShowQr(true)}
-          className="btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-cocoa ring-1 ring-cocoa/30 hover:bg-cocoa hover:text-paper"
+          className={`${BTN_SECONDARY} text-sm`}
         >
-          ▦ Mã QR
+          Mã QR
         </button>
       </div>
 
@@ -72,13 +73,13 @@ export default function Share() {
           role="dialog"
           aria-modal="true"
           aria-label="Mã QR thiệp mời"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-crimson-deep/85 p-6"
           onClick={() => setShowQr(false)}
         >
-          <div className="frame w-full max-w-xs p-6 text-center" onClick={(e) => e.stopPropagation()}>
-            <p className="font-script text-2xl text-caramel">Quét để mở thiệp</p>
-            <p className="font-display text-xl font-bold text-cocoa">{CELEBRATION.shareTitle}</p>
-            <div className="mx-auto mt-4 aspect-square w-full max-w-60 overflow-hidden rounded-2xl bg-paper">
+          <div className="frame w-full max-w-xs px-6 py-8 text-center" onClick={(e) => e.stopPropagation()}>
+            <p className="text-xs font-semibold tracking-[0.3em] text-caramel uppercase">Quét để mở thiệp</p>
+            <p className="mt-2 font-display text-xl font-semibold text-cocoa">{CELEBRATION.shareTitle}</p>
+            <div className="mx-auto mt-4 aspect-square w-full max-w-60 overflow-hidden border border-caramel/40 bg-paper">
               {qr ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={qr} alt="Mã QR mở thiệp" className="h-full w-full" />
@@ -90,14 +91,14 @@ export default function Share() {
               <a
                 href={qr || undefined}
                 download="thiep-mung-tho-qr.png"
-                className="btn rounded-full bg-cocoa px-5 py-2.5 text-sm font-semibold text-paper"
+                className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}
               >
                 Tải ảnh QR
               </a>
               <button
                 type="button"
                 onClick={() => setShowQr(false)}
-                className="btn rounded-full px-5 py-2.5 text-sm font-semibold text-cocoa ring-1 ring-cocoa/30"
+                className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}
               >
                 Đóng
               </button>

@@ -73,13 +73,13 @@ export default function FloatingWishes() {
             <div
               key={b.id}
               style={{ animationDuration: `${b.life}ms` }}
-              className="wish-float absolute bottom-0 left-0 max-w-full rounded-2xl rounded-bl-sm bg-paper/60 px-3 py-1.5 shadow-md ring-1 ring-sand/70 backdrop-blur-sm min-[1100px]:right-0 min-[1100px]:left-auto min-[1100px]:rounded-bl-2xl min-[1100px]:rounded-br-sm min-[1100px]:bg-paper/85 min-[1100px]:px-3.5 min-[1100px]:py-2"
+              className="wish-float absolute bottom-0 left-0 max-w-full border-l-2 border-caramel bg-paper/90 px-3 py-2 shadow-lg min-[1100px]:right-0 min-[1100px]:left-auto min-[1100px]:px-4 min-[1100px]:py-2.5"
             >
               <p className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="min-w-0 break-words font-bold text-cocoa">⭐ {b.wish.name}</span>
-                <span className="shrink-0 text-[11px] font-semibold text-caramel">{timeAgo(b.wish.time)}</span>
+                <span className="min-w-0 break-words font-display text-sm font-semibold text-cocoa">{b.wish.name}</span>
+                <span className="shrink-0 text-[11px] text-ink/55">{timeAgo(b.wish.time)}</span>
               </p>
-              <p className="whitespace-pre-line break-words text-[13px] leading-snug text-ink/80">{b.wish.message}</p>
+              <p className="mt-0.5 whitespace-pre-line break-words text-[13px] leading-snug text-ink/85">{b.wish.message}</p>
             </div>
           ))}
       </div>
@@ -90,13 +90,14 @@ export default function FloatingWishes() {
           setBubbles([]);
         }}
         aria-label={on ? "Tắt lời chúc bay" : "Bật lời chúc bay"}
-        className={`btn fixed bottom-4 left-4 z-40 grid size-12 place-items-center rounded-full shadow-lg ring-4 ring-paper/70 transition-colors min-[1100px]:left-[calc(50%-14rem-4.5rem)] ${
-          on ? "bg-cocoa text-paper" : "bg-paper text-cocoa/60"
+        className={`btn fixed bottom-4 left-4 z-40 grid size-12 place-items-center rounded-full border border-gold bg-crimson-deep shadow-lg min-[1100px]:left-[calc(50%-14rem-4.5rem)] ${
+          on ? "text-gold" : "text-gold/40"
         }`}
       >
-        <svg viewBox="0 0 24 24" className="block size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 24 24" className="block size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
           <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" strokeWidth="2.6" />
+          {!on && <path d="M3 3l18 18" />}
         </svg>
       </button>
     </>

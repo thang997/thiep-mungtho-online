@@ -13,6 +13,10 @@ const AUTOPLAY_MS = 3500;
  */
 export default function Album({ photos }: { photos: Photo[] }) {
   const n = photos.length;
+  /** Chỉ một ảnh → ẩn nút chuyển ảnh, chấm vị trí, số thứ tự. */
+  const many = n > 1;
+  /** Toàn ảnh ngang → khung ngang cho đỡ thừa nền mờ; có ảnh dọc → khung dọc 4:5. */
+  const allLandscape = photos.every((p) => p.w > p.h);
   const [slide, setSlide] = useState(0);
   const [hover, setHover] = useState(false);
   const [slideTouchX, setSlideTouchX] = useState<number | null>(null);
@@ -60,7 +64,7 @@ export default function Album({ photos }: { photos: Photo[] }) {
     <>
       <Reveal>
         <div
-          className="relative overflow-hidden rounded-3xl bg-sand shadow-lg ring-4 ring-paper"
+          className="relative overflow-hidden border border-caramel/60 bg-cream p-1"
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
           onTouchStart={(e) => setSlideTouchX(e.touches[0].clientX)}
@@ -83,7 +87,7 @@ export default function Album({ photos }: { photos: Photo[] }) {
                 aria-label={`Xem ảnh lớn: ${p.alt}`}
                 aria-hidden={i !== slide}
                 tabIndex={i === slide ? 0 : -1}
-                className="relative aspect-[4/5] w-full shrink-0 overflow-hidden"
+                className={`relative w-full shrink-0 overflow-hidden ${allLandscape ? "aspect-[3/2]" : "aspect-[4/5]"}`}
               >
                 {/* Nền: chính ảnh đó làm mờ — để ảnh ngang/dọc đều hiện trọn mà không bị viền trống */}
                 <Image src={p.src} alt="" fill loading="eager" sizes="200px" className="scale-110 object-cover opacity-70 blur-2xl" />
@@ -99,11 +103,12 @@ export default function Album({ photos }: { photos: Photo[] }) {
             ))}
           </div>
 
+          {many && (<>
           <button
             type="button"
             aria-label="Ảnh trước"
             onClick={() => go(-1)}
-            className="btn absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-paper/70 text-xl text-cocoa shadow"
+            className="btn absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-sm border border-caramel/50 bg-paper/85 text-xl text-cocoa"
           >
             ‹
           </button>
@@ -111,13 +116,14 @@ export default function Album({ photos }: { photos: Photo[] }) {
             type="button"
             aria-label="Ảnh sau"
             onClick={() => go(1)}
-            className="btn absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-paper/70 text-xl text-cocoa shadow"
+            className="btn absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-sm border border-caramel/50 bg-paper/85 text-xl text-cocoa"
           >
             ›
           </button>
+          </>)}
         </div>
 
-        <div className="mt-4 flex justify-center gap-1.5">
+        <div className={`mt-4 justify-center gap-1.5 ${many ? "flex" : "hidden"}`}>
           {photos.map((p, i) => (
             <button
               key={p.src}
@@ -135,7 +141,7 @@ export default function Album({ photos }: { photos: Photo[] }) {
           role="dialog"
           aria-modal="true"
           aria-label={current.alt}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-crimson-deep/95 p-4"
           onClick={close}
           onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
           onTouchEnd={(e) => {
@@ -152,17 +158,18 @@ export default function Album({ photos }: { photos: Photo[] }) {
             width={current.w}
             height={current.h}
             sizes="100vw"
-            className="screen-enter max-h-[85vh] w-auto rounded-xl object-contain"
+            className="screen-enter max-h-[85vh] w-auto border border-gold/60 object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-          <button type="button" aria-label="Đóng" onClick={close} className="btn absolute top-4 right-4 size-10 rounded-full bg-paper/15 text-2xl text-paper">
+          <button type="button" aria-label="Đóng" onClick={close} className="btn absolute top-4 right-4 size-10 rounded-sm border border-gold/40 text-2xl text-gold-soft">
             ×
           </button>
+          {many && (<>
           <button
             type="button"
             aria-label="Ảnh trước"
             onClick={(e) => (e.stopPropagation(), step(-1))}
-            className="btn absolute left-2 size-10 rounded-full bg-paper/15 text-2xl text-paper"
+            className="btn absolute left-2 size-10 rounded-sm border border-gold/40 text-2xl text-gold-soft"
           >
             ‹
           </button>
@@ -170,13 +177,14 @@ export default function Album({ photos }: { photos: Photo[] }) {
             type="button"
             aria-label="Ảnh sau"
             onClick={(e) => (e.stopPropagation(), step(1))}
-            className="btn absolute right-2 size-10 rounded-full bg-paper/15 text-2xl text-paper"
+            className="btn absolute right-2 size-10 rounded-sm border border-gold/40 text-2xl text-gold-soft"
           >
             ›
           </button>
           <p className="absolute bottom-4 text-sm text-paper/70">
             {index! + 1} / {photos.length}
           </p>
+          </>)}
         </div>
       )}
     </>

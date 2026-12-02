@@ -10,28 +10,28 @@ export const HONOREES = [
 ];
 
 export const CELEBRATION = {
-  /** Dòng chữ viết tay ở đầu thiệp. */
-  kicker: "Chúc mừng sinh nhật",
+  /** Dòng chữ lớn ở đầu thiệp (in hoa, vàng kim). */
+  kicker: "Lễ mừng thọ",
   /** Dòng phụ dưới tên hai cụ. */
   tagline: "Mừng thọ 70 tuổi", // TODO: chỉnh lại nếu cần
-  /** Cách gọi đối tượng trong ô lời chúc / nến. */
+  /** Cách gọi đối tượng trong ô lời chúc. */
   toWhom: "hai cụ",
   /** Tiêu đề khi chia sẻ link (Zalo/Messenger). */
-  shareTitle: "Chúc mừng sinh nhật hai cụ",
+  shareTitle: "Lễ mừng thọ hai cụ",
   /** Tiêu đề tab trình duyệt và link preview. */
-  metaTitle: "Mời dự tiệc mừng thọ hai cụ 🎂",
-  metaDescription: "Gia đình trân trọng kính mời bạn đến chung vui buổi tiệc mừng sinh nhật hai cụ.",
+  metaTitle: "Kính mời dự lễ mừng thọ hai cụ",
+  metaDescription: "Gia đình trân trọng kính mời quý khách đến dự lễ mừng thọ hai cụ.",
 };
 
 export const PARTY = {
   /** Giờ bắt đầu / kết thúc theo giờ Việt Nam, định dạng YYYY-MM-DDTHH:mm. */
-  start: "2026-12-20T11:00", // TODO: ngày giờ thật
+  start: "2026-12-06T15:00",
   /** Giờ kết thúc chỉ dùng cho lịch (Google Calendar), không hiện trên thiệp. */
-  end: "2026-12-20T13:30", // TODO
+  end: "2026-12-06T18:00",
   /** Ngày âm lịch — để "" nếu không muốn hiện. */
   lunar: "", // TODO: vd "Nhằm ngày 10 tháng 11 năm Bính Ngọ"
-  venueName: "Tên nhà hàng / địa điểm", // TODO
-  address: "Địa chỉ tổ chức tiệc", // TODO
+  venueName: "Tại tư gia",
+  address: "Số nhà 128A, thôn Yên Nội, xã Nguyệt Đức, tỉnh Phú Thọ",
   /** Gần ngã tư nào — hiện nhỏ dưới địa chỉ (để "" nếu không cần). */
   landmark: "",
   /** Link Google Maps chính xác (nếu có). Để "" thì tự tìm theo địa chỉ. */
@@ -42,7 +42,7 @@ export const INVITE = {
   title: "Mừng thọ",
   greeting: "Trân trọng kính mời",
   message:
-    "Con cháu xin kính mời quý bác, quý cô, quý chú cùng anh chị em đến chung vui buổi tiệc mừng sinh nhật hai cụ. Sự hiện diện của mọi người là niềm vui lớn nhất đối với hai cụ và gia đình.", // TODO: chỉnh lời mời theo ý gia đình
+    "Con cháu xin kính mời quý bác, quý cô, quý chú cùng anh chị em đến chung vui lễ mừng thọ hai cụ. Sự hiện diện của mọi người là niềm vui lớn nhất đối với hai cụ và gia đình.", // TODO: chỉnh lời mời theo ý gia đình
   signature: "Con cháu đồng kính", // TODO
 };
 
@@ -54,11 +54,14 @@ export type Photo = { src: string; alt: string; w: number; h: number };
  */
 
 /** Ảnh ở màn mở đầu (phong bì) và ảnh chính (hero). */
-export const INTRO_PHOTO: Photo = { src: "/images/cu-intro.jpg", alt: "Hai cụ", w: 1067, h: 1600 };
-export const HERO_PHOTO: Photo = { src: "/images/cu-hero.jpg", alt: "Hai cụ", w: 1067, h: 1600 };
+// TODO: ảnh tạm (cắt từ ảnh cả nhà) — thay bằng ảnh riêng của hai cụ khi có
+export const INTRO_PHOTO: Photo = { src: "/images/cu-intro.jpg", alt: "Hai cụ cùng con cháu", w: 800, h: 644 };
+export const HERO_PHOTO: Photo = { src: "/images/cu-hero.jpg", alt: "Hai cụ cùng con cháu", w: 1067, h: 1423 };
 
 /** Album — thứ tự hiển thị. Để [] thì ẩn mục album. Ví dụ: { src: "/images/anh-01.jpg", alt: "Hai cụ bên nhau", w: 1600, h: 1067 } */
-export const PHOTOS: Photo[] = [];
+export const PHOTOS: Photo[] = [
+  { src: "/images/anh-01.jpg", alt: "Hai cụ cùng đại gia đình", w: 1567, h: 1045 },
+];
 
 /**
  * Link Web App của Google Apps Script (dạng https://script.google.com/macros/s/.../exec).
